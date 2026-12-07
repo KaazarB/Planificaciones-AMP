@@ -10,6 +10,7 @@ import { diasEntre } from '../domain/fechas';
 import { sinEntrenamientoCargado } from '../domain/libre';
 import { tieneDatos } from '../domain/metricas';
 import { aTextoISO, lunesDe, sumarDias, textoMes } from '../domain/semanas';
+import { mensajeError } from '../services/cuenta';
 import { cargarPlan } from '../services/plan';
 import { guardarLocal, leerLocales, leerRegistrosNube, sincronizar, subirRegistro } from '../services/registros';
 import type { Videos } from '../services/videos';
@@ -85,7 +86,7 @@ function PlanVista({ atleta, apodo, soloLectura = false, onCambiarApodo }: Props
         const { inicio, fin } = p.bloque;
         setFecha(hoy < inicio ? inicio : hoy > fin ? fin : hoy);
       })
-      .catch((e: Error) => setError(e.message || 'No se pudo cargar el plan.'));
+      .catch((e) => setError(mensajeError(e)));
     if (soloLectura) leerRegistrosNube(atleta).then(setRegistros);
     else sincronizar(atleta).then(({ registros: r }) => setRegistros(r));
     leerVideos()

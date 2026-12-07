@@ -1,5 +1,6 @@
 // Capa de servicios: dibuja la imagen (story 1080 × 1920) de un entrenamiento registrado
 
+import { ErrorAviso } from '../domain/errores';
 import type { ResumenHistoria } from '../domain/historia';
 
 export const MARCA = 'PLANIFICACIONES AMP';
@@ -170,10 +171,10 @@ export async function crearImagenHistoria(r: ResumenHistoria): Promise<File> {
   lienzo.width = ANCHO;
   lienzo.height = ALTO;
   const ctx = lienzo.getContext('2d');
-  if (!ctx) throw new Error('Tu teléfono no pudo crear la imagen.');
+  if (!ctx) throw new ErrorAviso('Tu teléfono no pudo crear la imagen.');
   dibujarHistoria(ctx, r);
   const blob = await new Promise<Blob | null>((ok) => lienzo.toBlob(ok, 'image/png'));
-  if (!blob) throw new Error('Tu teléfono no pudo crear la imagen.');
+  if (!blob) throw new ErrorAviso('Tu teléfono no pudo crear la imagen.');
   const nombre = `entrenamiento-${r.apodo
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')

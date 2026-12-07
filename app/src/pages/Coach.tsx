@@ -15,6 +15,7 @@ import type { CampoFicha, DatosFicha } from '../data/ficha';
 import type { Plan } from '../data/plan';
 import { camposRevision } from '../data/revision';
 import { guiaPendiente } from '../domain/correo';
+import { ErrorAviso } from '../domain/errores';
 import {
   diasEntre,
   esFechaISO,
@@ -92,7 +93,7 @@ function leerTexto(archivo: File): Promise<string> {
   return new Promise((resolver, rechazar) => {
     const lector = new FileReader();
     lector.onload = () => resolver(String(lector.result));
-    lector.onerror = () => rechazar(lector.error ?? new Error('No se pudo leer el archivo.'));
+    lector.onerror = () => rechazar(lector.error ?? new ErrorAviso('No se pudo leer el archivo.'));
     lector.readAsText(archivo);
   });
 }

@@ -1,6 +1,7 @@
 // Capa de servicios: planes del atleta guardados en Supabase (tabla planes)
 
 import type { Plan } from '../data/plan';
+import { ErrorAviso } from '../domain/errores';
 import type { UltimoBloque } from '../domain/renovacion';
 
 import { supabase } from './supabase';
@@ -63,12 +64,12 @@ export async function planesDe(atletaId: string): Promise<FilaPlan[]> {
 // Revisa que el JSON tenga el formato esperado antes de subirlo
 export function validarPlan(json: unknown): Plan {
   const p = json as Plan;
-  if (!p || typeof p !== 'object') throw new Error('El archivo no es un plan válido.');
-  if (!Array.isArray(p.dias) || !p.dias.length) throw new Error('El plan no trae días («dias» vacío).');
-  if (!p.bloque?.numero) throw new Error('Falta «bloque.numero».');
+  if (!p || typeof p !== 'object') throw new ErrorAviso('El archivo no es un plan válido.');
+  if (!Array.isArray(p.dias) || !p.dias.length) throw new ErrorAviso('El plan no trae días («dias» vacío).');
+  if (!p.bloque?.numero) throw new ErrorAviso('Falta «bloque.numero».');
   const fechas = p.dias.map((d) => d.fecha).sort();
   const malas = p.dias.filter((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d.fecha ?? '') || !d.tipo || !d.titulo);
-  if (malas.length) throw new Error(`Hay ${malas.length} día(s) sin fecha, tipo o título.`);
+  if (malas.length) throw new ErrorAviso(`Hay ${malas.length} día(s) sin fecha, tipo o título.`);
   p.bloque.inicio = p.bloque.inicio || fechas[0];
   p.bloque.fin = p.bloque.fin || fechas[fechas.length - 1];
   return p;

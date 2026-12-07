@@ -4,7 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 import type { Perfil } from '../services/cuenta';
-import { leerPerfil } from '../services/cuenta';
+import { leerPerfil, mensajeError } from '../services/cuenta';
 import { supabase } from '../services/supabase';
 
 interface ValorCuenta {
@@ -34,7 +34,7 @@ export function CuentaProvider({ children }: { children: React.ReactNode }): Rea
     try {
       setPerfil(await leerPerfil(s.user.id));
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      setError(mensajeError(e));
     } finally {
       setCargando(false);
     }

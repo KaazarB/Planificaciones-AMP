@@ -1,55 +1,5 @@
 [
  {
-  "fecha": "2026-11-10T15:35:26.571Z",
-  "archivos": [
-   "assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
-   "assets/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
-   "assets/bebas-neue-latin-ext-400-normal-DWiEslNC.woff2",
-   "assets/bebas-neue-latin-ext-400-normal-HFKRJXnW.woff",
-   "assets/index-D76QLlfI.css",
-   "assets/index-Dgqpznnw.js",
-   "assets/index-legacy-vJYnGg1k.js",
-   "assets/p-BBsseItU-BcFWObYW.js",
-   "assets/p-BBsseItU-legacy-BGflpivH.js",
-   "assets/p-BWbz71uB-DwDK9WJb.js",
-   "assets/p-BWbz71uB-legacy-yx0PUJ2E.js",
-   "assets/p-Ct2aBEue-Gm5kNagk.js",
-   "assets/p-Ct2aBEue-legacy-CcEqkyNo.js",
-   "assets/p-DaojW_d_-DpYtKENN.js",
-   "assets/p-DaojW_d_-legacy-VIZqfr72.js",
-   "assets/p-Ds5vN3iu-DekpRNyG.js",
-   "assets/p-Ds5vN3iu-legacy-C8l4VTFD.js",
-   "assets/p-ZjP4CjeZ-DJ1DGIsW.js",
-   "assets/p-ZjP4CjeZ-legacy-ClCrdaHU.js",
-   "assets/polyfills-legacy-vcYt3Oo6.js"
-  ]
- },
- {
-  "fecha": "2026-11-11T14:11:05.676Z",
-  "archivos": [
-   "assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
-   "assets/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
-   "assets/bebas-neue-latin-ext-400-normal-DWiEslNC.woff2",
-   "assets/bebas-neue-latin-ext-400-normal-HFKRJXnW.woff",
-   "assets/index-CokQ9Ljh.js",
-   "assets/index-DbJNU2N6.css",
-   "assets/index-legacy-CSZ37_fm.js",
-   "assets/p-BBsseItU-CFIrYgVA.js",
-   "assets/p-BBsseItU-legacy-8dHhiPRy.js",
-   "assets/p-BWbz71uB-legacy-D19-Hv8G.js",
-   "assets/p-BWbz71uB-wFdKJm2x.js",
-   "assets/p-Ct2aBEue-Gm5kNagk.js",
-   "assets/p-Ct2aBEue-legacy-CcEqkyNo.js",
-   "assets/p-DaojW_d_-DJEXVsMP.js",
-   "assets/p-DaojW_d_-legacy-CerqgGgJ.js",
-   "assets/p-Ds5vN3iu-DCbAJrON.js",
-   "assets/p-Ds5vN3iu-legacy-Blw0MbIY.js",
-   "assets/p-ZjP4CjeZ-DJ1DGIsW.js",
-   "assets/p-ZjP4CjeZ-legacy-ClCrdaHU.js",
-   "assets/polyfills-legacy-vcYt3Oo6.js"
-  ]
- },
- {
   "fecha": "2026-11-11T15:54:30.145Z",
   "archivos": [
    "assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
@@ -119,6 +69,56 @@
    "assets/p-DaojW_d_-legacy-a72_mO4M.js",
    "assets/p-Ds5vN3iu-CNeqISwz.js",
    "assets/p-Ds5vN3iu-legacy-wTfnB34U.js",
+   "assets/p-ZjP4CjeZ-DJ1DGIsW.js",
+   "assets/p-ZjP4CjeZ-legacy-ClCrdaHU.js",
+   "assets/polyfills-legacy-vcYt3Oo6.js"
+  ]
+ },
+ {
+  "fecha": "2026-12-07T13:51:09.370Z",
+  "archivos": [
+   "assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
+   "assets/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
+   "assets/bebas-neue-latin-ext-400-normal-DWiEslNC.woff2",
+   "assets/bebas-neue-latin-ext-400-normal-HFKRJXnW.woff",
+   "assets/index-Abgygn9A.js",
+   "assets/index-CHtSquqm.css",
+   "assets/index-legacy-CHSqmSt4.js",
+   "assets/p-BBsseItU-DPCN9NrI.js",
+   "assets/p-BBsseItU-legacy-C91Mpty-.js",
+   "assets/p-BWbz71uB-CXSZvtN6.js",
+   "assets/p-BWbz71uB-legacy-dfWp-cwe.js",
+   "assets/p-Ct2aBEue-Gm5kNagk.js",
+   "assets/p-Ct2aBEue-legacy-CcEqkyNo.js",
+   "assets/p-DaojW_d_-G5C87DJN.js",
+   "assets/p-DaojW_d_-legacy-8x50K_E0.js",
+   "assets/p-Ds5vN3iu-DK5UzW9N.js",
+   "assets/p-Ds5vN3iu-legacy-CAyd39wY.js",
+   "assets/p-ZjP4CjeZ-DJ1DGIsW.js",
+   "assets/p-ZjP4CjeZ-legacy-ClCrdaHU.js",
+   "assets/polyfills-legacy-vcYt3Oo6.js"
+  ]
+ },
+ {
+  "fecha": "2026-12-07T13:52:48.918Z",
+  "archivos": [
+   "assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2",
+   "assets/bebas-neue-latin-400-normal-Bi-ndsyu.woff",
+   "assets/bebas-neue-latin-ext-400-normal-DWiEslNC.woff2",
+   "assets/bebas-neue-latin-ext-400-normal-HFKRJXnW.woff",
+   "assets/index-Abgygn9A.js",
+   "assets/index-CHtSquqm.css",
+   "assets/index-legacy-CHSqmSt4.js",
+   "assets/p-BBsseItU-DPCN9NrI.js",
+   "assets/p-BBsseItU-legacy-C91Mpty-.js",
+   "assets/p-BWbz71uB-CXSZvtN6.js",
+   "assets/p-BWbz71uB-legacy-dfWp-cwe.js",
+   "assets/p-Ct2aBEue-Gm5kNagk.js",
+   "assets/p-Ct2aBEue-legacy-CcEqkyNo.js",
+   "assets/p-DaojW_d_-G5C87DJN.js",
+   "assets/p-DaojW_d_-legacy-8x50K_E0.js",
+   "assets/p-Ds5vN3iu-DK5UzW9N.js",
+   "assets/p-Ds5vN3iu-legacy-CAyd39wY.js",
    "assets/p-ZjP4CjeZ-DJ1DGIsW.js",
    "assets/p-ZjP4CjeZ-legacy-ClCrdaHU.js",
    "assets/polyfills-legacy-vcYt3Oo6.js"

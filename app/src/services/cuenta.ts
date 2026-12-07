@@ -3,6 +3,7 @@
 import type { Session } from '@supabase/supabase-js';
 
 import type { DatosFicha } from '../data/ficha';
+import { ErrorAviso, MENSAJE_GENERICO } from '../domain/errores';
 
 import { supabase } from './supabase';
 
@@ -21,8 +22,10 @@ export interface Perfil {
   ficha_modificada?: string | null; // el atleta cambió su ficha teniendo plan: el coach debe revisarlo
 }
 
-// Traduce los errores de Supabase a mensajes claros
+// Traduce los errores a mensajes para la persona. Si el error no tiene un mensaje conocido, se muestra
+// un aviso general: el texto técnico (de Supabase, de la red o del navegador) solo queda en la consola.
 export function mensajeError(e: unknown): string {
+  if (e instanceof ErrorAviso) return e.message;
   const m = e instanceof Error ? e.message : String(e);
   if (/codigo_invalido|Database error saving new user/i.test(m))
     return 'El código de invitación no es válido o ya no está activo. Pídele uno a tu coach.';
@@ -32,7 +35,8 @@ export function mensajeError(e: unknown): string {
   if (/Email not confirmed/i.test(m)) return 'Confirma tu correo antes de ingresar (revisa tu bandeja).';
   if (/valid email|invalid.*email/i.test(m)) return 'Revisa que el correo esté bien escrito.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Sin conexión. Revisa tu internet e intenta de nuevo.';
-  return m;
+  console.error('[Planilla] Error técnico:', e);
+  return MENSAJE_GENERICO;
 }
 
 export async function sesionActual(): Promise<Session | null> {

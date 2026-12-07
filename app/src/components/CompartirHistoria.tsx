@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import type { Dia } from '../data/plan';
 import type { RegistroDia } from '../data/registro';
+import { ErrorAviso } from '../domain/errores';
 import { hayQueCompartir, resumenHistoria } from '../domain/historia';
 import { crearImagenHistoria } from '../services/historiaImagen';
 
@@ -41,7 +42,8 @@ function CompartirHistoria({ dia, registro, apodo }: Props): React.JSX.Element |
       setArchivo(f);
       setVista(URL.createObjectURL(f));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo crear la imagen.');
+      if (!(e instanceof ErrorAviso)) console.error('[Planilla] No se pudo crear la imagen:', e);
+      setError(e instanceof ErrorAviso ? e.message : 'No se pudo crear la imagen. Intenta de nuevo.');
     } finally {
       setPreparando(false);
     }

@@ -21,6 +21,7 @@ import Coach from './pages/Coach';
 import Espera from './pages/Espera';
 import Ingreso from './pages/Ingreso';
 import Inscripcion from './pages/Inscripcion';
+import NoEncontrado from './pages/NoEncontrado';
 import Perfil from './pages/Perfil';
 import Progreso from './pages/Progreso';
 import Tab1 from './pages/Tab1';
@@ -83,8 +84,12 @@ function Pestanas({ coach }: { coach: boolean }) {
     <Route key="plan" path="/plan" element={<Tab1 />} />,
     <Route key="progreso" path="/progreso" element={<Progreso />} />,
     <Route key="perfil" path="/perfil" element={<Perfil />} />,
-    ...(coach ? [<Route key="coach" path="/coach" element={<Coach />} />] : []),
-    <Route key="resto" path="*" element={<Navigate to={coach ? '/coach' : '/plan'} replace />} />,
+    // Un atleta que abre el panel del coach vuelve a su plan; una dirección que no existe muestra un aviso
+    ...(coach
+      ? [<Route key="coach" path="/coach" element={<Coach />} />]
+      : [<Route key="coach" path="/coach" element={<Navigate to="/plan" replace />} />]),
+    <Route key="inicio" path="/" element={<Navigate to={coach ? '/coach' : '/plan'} replace />} />,
+    <Route key="resto" path="*" element={<NoEncontrado coach={coach} />} />,
   ];
   const botones = [
     <IonTabButton key="plan" tab="plan" href="/plan">

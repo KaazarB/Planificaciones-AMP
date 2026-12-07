@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { CampoFicha, DatosFicha } from '../data/ficha';
 import { faltantes, limpiarFicha, pantallasFicha, pasosVisibles } from '../data/ficha';
+import { mensajeError } from '../services/cuenta';
 
 import CampoFichaInput from './CampoFichaInput';
 
@@ -113,7 +114,7 @@ function FichaFormulario({ usuarioId, inicial, textoEnviar, onEnviar, modo = 'pr
         /* nada */
       }
     } catch (e) {
-      setAviso(e instanceof Error ? e.message : 'No se pudo enviar. Intenta de nuevo.');
+      setAviso(mensajeError(e));
     } finally {
       setEnviando(false);
     }
